@@ -2,7 +2,7 @@
 /*
 Plugin Name: Leads
 Description: Plugin for leads
-Version: 1.0.0
+Version: 1.0.1
 Author: Mikalai
 Text Domain: leads
 Requires at least: 6.0
@@ -10,6 +10,8 @@ Requires PHP: 8.2
 */
 
 if(!defined('ABSPATH')) exit;
+
+require_once __DIR__ . '/vendor/autoload.php';
 
 function leads_install() {
     global $wpdb;
