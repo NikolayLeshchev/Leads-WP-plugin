@@ -1,6 +1,7 @@
 <?php 
 
 namespace Leads;
+use Leads\Admin\SettingsPage;
 use Leads\Repository\LeadRepositoryInterface;
 use Leads\Rest\LeadsController;
 
@@ -15,6 +16,9 @@ class Plugin {
 
     public function register(): void {
         add_action( 'rest_api_init', array( $this->leadsController, 'register_routes' ) );
+
+        $settingsPage = new SettingsPage();
+        $settingsPage->register();
     }
     
 }
