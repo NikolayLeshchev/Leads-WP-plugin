@@ -28,3 +28,7 @@ add_action( 'plugins_loaded', function() {
     $plugin = new \Leads\Plugin( $leadRepository );
     $plugin->register();
 } );
+
+register_deactivation_hook( __FILE__, function() {
+    wp_clear_scheduled_hook( 'leads_daily_cleanup' );
+} );
