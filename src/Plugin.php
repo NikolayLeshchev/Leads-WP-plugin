@@ -6,6 +6,7 @@ use Leads\Admin\LeadsPage;
 use Leads\Repository\LeadRepositoryInterface;
 use Leads\Rest\LeadsController;
 
+
 class Plugin {
     private LeadRepositoryInterface $leadRepository;
     private LeadsController $leadsController;
@@ -22,6 +23,11 @@ class Plugin {
         $leadsPage->register();
         $settingsPage = new SettingsPage();
         $settingsPage->register();
+        add_action( 'leads_created', [ $this, 'flush_leads_cache' ] );
+        add_action( 'leads_deleted', [ $this, 'flush_leads_cache' ] );
     }
     
+    public function flush_leads_cache(): void {
+        wp_cache_delete( LeadRepositoryInterface::CACHE_KEY, LeadRepositoryInterface::CACHE_GROUP );
+    }
 }

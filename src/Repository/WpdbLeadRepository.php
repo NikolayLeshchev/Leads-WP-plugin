@@ -20,13 +20,16 @@ class WpdbLeadRepository implements LeadRepositoryInterface {
     }
 
     public function latest( int $limit = 10 ): array {
-        $rows = $this->wpdb->get_results( $this->wpdb->prepare( "SELECT * FROM {$this->table} ORDER BY created_at DESC LIMIT %d", $limit ), ARRAY_A );
-
-        $leads = [];
-        foreach ( $rows as $row ) {
-            $leads[] = Lead::from_row( $row );
+        $rows = wp_cache_get( LeadRepositoryInterface::CACHE_KEY, LeadRepositoryInterface::CACHE_GROUP );
+        if ( ! is_array( $rows ) ) {
+            $rows = $this->wpdb->get_results( $this->wpdb->prepare( "SELECT * FROM {$this->table} ORDER BY created_at DESC LIMIT %d", $limit ), ARRAY_A );
+            if ( ! is_array( $rows ) ) {
+                return [];
+            }
+            wp_cache_set( LeadRepositoryInterface::CACHE_KEY, $rows, LeadRepositoryInterface::CACHE_GROUP, HOUR_IN_SECONDS );
         }
-        return $leads;
+
+        return array_map( fn( $row ) => Lead::from_row( $row ), array_slice( $rows, 0, $limit ) );
     }
 
     public function save( Lead $lead ): int {
