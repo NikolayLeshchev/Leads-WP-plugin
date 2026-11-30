@@ -9,7 +9,7 @@ class SettingsPage {
     }
 
     public function register_settings(): void {
-        register_setting( 'leads', 'leads_settings', [
+        register_setting( 'leads-options', 'leads_settings', [
             'type'              => 'array',
             'sanitize_callback' => [ $this, 'sanitize_settings' ],
         ] );
@@ -24,7 +24,14 @@ class SettingsPage {
     }
 
     public function add_menu_page(): void {
-        add_options_page( 'Leads', 'Leads', 'manage_options', 'leads', [ $this, 'render_page' ] );
+        add_submenu_page(
+            'leads',
+            'Leads Options',
+            'Настройки',
+            'manage_options',
+            'leads-options',
+            [ $this, 'render_page' ]
+        );
     }
 
     public function render_page(): void {
@@ -32,7 +39,7 @@ class SettingsPage {
         $email    = is_array( $settings ) ? ( $settings['notify_email'] ?? '' ) : '';
 
         echo '<form method="post" action="options.php">';
-        settings_fields( 'leads' );
+        settings_fields( 'leads-options' );
         echo '<input type="email" name="leads_settings[notify_email]" value="' . esc_attr( $email ) . '" />';
         submit_button();
         echo '</form>';
