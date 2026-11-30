@@ -39,4 +39,10 @@ class WpdbLeadRepository implements LeadRepositoryInterface {
         return $this->wpdb->insert_id;
     }
 
+    public function delete( int $id ): bool {
+        $result = $this->wpdb->delete( $this->table, [ 'id' => $id ], [ '%d' ] );
+        wp_cache_set_last_changed( 'leads' );
+        return $result > 0;
+    }
+
 }
