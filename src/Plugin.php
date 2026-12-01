@@ -25,6 +25,15 @@ class Plugin {
         $settingsPage->register();
         add_action( 'leads_created', [ $this, 'flush_leads_cache' ] );
         add_action( 'leads_deleted', [ $this, 'flush_leads_cache' ] );
+
+        add_action( 'init', [ $this, 'register_blocks' ]);
+    }
+
+    public function register_blocks(): void {
+        $dirs = glob( dirname( __DIR__ ) . '/build/*', GLOB_ONLYDIR );
+        foreach ( $dirs ? $dirs : array() as $dir ) {
+            register_block_type( $dir );
+        }
     }
     
     public function flush_leads_cache(): void {
