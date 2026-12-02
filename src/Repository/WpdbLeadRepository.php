@@ -22,7 +22,7 @@ class WpdbLeadRepository implements LeadRepositoryInterface {
     public function latest( int $limit = 10 ): array {
         $rows = wp_cache_get( LeadRepositoryInterface::CACHE_KEY, LeadRepositoryInterface::CACHE_GROUP );
         if ( ! is_array( $rows ) ) {
-            $rows = $this->wpdb->get_results( $this->wpdb->prepare( "SELECT * FROM {$this->table} ORDER BY created_at DESC LIMIT %d", $limit ), ARRAY_A );
+            $rows = $this->wpdb->get_results( "SELECT * FROM {$this->table} ORDER BY created_at DESC LIMIT 50", ARRAY_A );
             if ( ! is_array( $rows ) ) {
                 return [];
             }
