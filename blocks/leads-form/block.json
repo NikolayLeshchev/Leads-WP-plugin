@@ -8,18 +8,16 @@
     "attributes": {
         "title": {
             "type": "string",
-            "source": "html",
             "default": "Оставьте заявку"
-        }, 
+        },
         "buttonText": {
             "type": "string",
-            "source": "html",
             "default": "Отправить"
         }
     },
     "supports": {
         "html": false,
-        "color": {
+        "color":{
             "background": true,
             "text": true
         },
@@ -28,6 +26,8 @@
         }
     },
     "editorScript": "file:./index.js",
+    "editorStyle": "file:./index.css",
+    "style": "file:./style-index.css",
     "viewScript": "file:./view.js",
     "render": "file:./render.php"
 }
