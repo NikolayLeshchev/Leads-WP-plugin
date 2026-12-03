@@ -3,10 +3,28 @@
     "description": "Leads plugin",
     "version": "1.0.0",
     "type": "wordpress-plugin",
-
+    "scripts": {
+        "test": "phpunit",
+        "lint": "phpcs",
+        "fix": "phpcbf"
+    },
     "autoload": {
         "psr-4": {
             "Leads\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "wp-coding-standards/wpcs": "^3.4.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
         }
     }
 }
