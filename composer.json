@@ -1,7 +1,7 @@
 {
     "name": "leads/leads",
+    "license": "proprietary",
     "description": "Leads plugin",
-    "version": "1.0.0",
     "type": "wordpress-plugin",
     "scripts": {
         "test": "phpunit",
