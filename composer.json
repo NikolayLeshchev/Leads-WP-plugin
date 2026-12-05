@@ -1,7 +1,6 @@
 {
     "name": "leads/leads",
     "description": "Leads plugin",
-    "version": "1.0.0",
     "type": "wordpress-plugin",
     "scripts": {
         "test": "phpunit",
