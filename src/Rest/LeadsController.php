@@ -50,7 +50,7 @@ class LeadsController {
 						'type'    => 'integer',
 						'default' => 10,
 						'minimum' => 1,
-						'maximum' => 20,
+						'maximum' => 100,
 					),
 				),
 			)
