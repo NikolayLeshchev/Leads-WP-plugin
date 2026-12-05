@@ -1,5 +1,6 @@
 {
     "name": "leads/leads",
+    "license": "proprietary",
     "description": "Leads plugin",
     "type": "wordpress-plugin",
     "scripts": {
